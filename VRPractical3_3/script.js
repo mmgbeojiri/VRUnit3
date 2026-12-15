@@ -57,8 +57,9 @@ window.addEventListener("DOMContentLoaded",function() {
     }
    }) 
   
-   setTimeout(100)
+  setTimeout(500)
   loop()
+  setInterval(lightLoop, 60)
     /* Challenge 4
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
@@ -83,7 +84,15 @@ function loop() {
   for (let dart of dartList) {
     if (dart.delete == false) {
     dart.fly();
-    for (let light of lightList) {
+    }
+  }
+
+  
+  requestAnimationFrame(loop)
+}
+
+function lightLoop() {
+for (let light of lightList) {
       //console.log(distance(light.querySelector("a-box"), dart.obj))
       if (distance(light.obj.querySelector("a-box"), dart.obj) < 10) {
         light.turnOff()
@@ -92,8 +101,5 @@ function loop() {
         
       }
     }
-  }
-  }
-  
-  requestAnimationFrame(loop)
+
 }

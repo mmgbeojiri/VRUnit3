@@ -48,6 +48,6 @@ class Ceiling {
 
   turnOff() {
       this.smalltile.setAttribute("emissiveIntensity", "0")
-      console.log("burp")
+      //console.log("burp")
   }
 }
