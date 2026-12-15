@@ -1,6 +1,7 @@
 class Dart{
   constructor(){
     this.obj = document.createElement("a-sphere");
+    this.delete = false;
     this.obj.setAttribute("radius",0.1)
     this.obj.setAttribute("color", "black")
     let pos = camera.object3D.position;

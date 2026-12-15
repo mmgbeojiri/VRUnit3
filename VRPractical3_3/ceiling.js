@@ -1,7 +1,8 @@
 
 class Ceiling {
-      constructor(x,y,z, scale, id){
+  constructor(x,y,z, scale, id){
           this.scale = scale;
+          this.delete = false;
     this.x = x * this.scale;
     this.y = y;
     this.z = z * this.scale;
@@ -19,7 +20,8 @@ class Ceiling {
     this.smalltile.setAttribute("color","#f3e8b4");
     if (id % 9 == 0){
       this.smalltile.setAttribute("color","#f9f9f7");
-      this.smalltile.setAttribute("shader", "flat")
+      this.smalltile.setAttribute("emissive", "#f9f9f7")
+      this.smalltile.setAttribute("emissiveIntensity", "1")
       this.light = document.createElement("a-light");
       this.light.setAttribute("intensity", "1")
       this.light.setAttribute("position",{x:0, y:-0.2, z:0});
@@ -40,5 +42,12 @@ class Ceiling {
     this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
     scene.append(this.obj);
 
+    lightList.push(this)
+
+  }
+
+  turnOff() {
+      this.smalltile.setAttribute("emissiveIntensity", "0")
+      console.log("burp")
   }
 }

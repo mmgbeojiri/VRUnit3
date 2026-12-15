@@ -56,7 +56,8 @@ window.addEventListener("DOMContentLoaded",function() {
     dartList.push(new Dart());
     }
    }) 
-
+  
+   setTimeout(100)
   loop()
     /* Challenge 4
        Make an appropriate decision based on the characters you chose to enter 
@@ -66,9 +67,33 @@ window.addEventListener("DOMContentLoaded",function() {
 
 })
 
+function distance(obj1,obj2){
+  let x1 = obj1.object3D.position.x;
+  let y1 = obj1.object3D.position.y;
+  let z1 = obj1.object3D.position.z;
+  let x2 = obj2.object3D.position.x;
+  let y2 = obj2.object3D.position.y;
+  let z2 = obj2.object3D.position.z;
+
+  let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
+  return d;
+}
+
 function loop() {
   for (let dart of dartList) {
+    if (dart.delete == false) {
     dart.fly();
+    for (let light of lightList) {
+      //console.log(distance(light.querySelector("a-box"), dart.obj))
+      if (distance(light.obj.querySelector("a-box"), dart.obj) < 10) {
+        light.turnOff()
+        light.delete = true;
+        dart.delete = true;
+        
+      }
+    }
   }
+  }
+  
   requestAnimationFrame(loop)
 }
