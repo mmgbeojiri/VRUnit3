@@ -1,5 +1,6 @@
 class AlmondWater {
-    constructor(x, z) {
+    constructor(x, z, scale) {
+        this.collected = false;
         this.obj = document.createElement("a-entity")
         this.cylinder = document.createElement("a-cylinder");
         this.cylinder.setAttribute("height", "4")
@@ -16,8 +17,15 @@ class AlmondWater {
         this.obj.append(this.sphere)
         this.obj.append(this.cylinder)
         this.obj.append(this.cap)
-        this.obj.setAttribute("position", `${x} 1.4 ${z}`)
+        this.obj.setAttribute("position", `${x*scale} 1.4 ${z*scale}`)
         this.obj.setAttribute("scale", "0.1 0.1 0.1")
         scene.append(this.obj)
+    }
+
+    update() {
+        if (this.collected) {
+            this.obj.setAttribute("visible", "false")
+            console.log("invisible")
+        }
     }
 }

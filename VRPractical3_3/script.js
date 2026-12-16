@@ -10,7 +10,7 @@
    you chose to put in the maze.  Get Creative!
 */
 
-let Raytracing = true;
+let Raytracing = false;
 
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -34,13 +34,17 @@ let maze = [
 let scene, camera;
 let dartList = [];
 let lightList = [];
+let waterList = [];
 let scale = 2;
 let clickDebounce = false;
 let totalBottles = 0;
+let collectedBottles = 0;
+let score_text;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
+  score_text = document.querySelector("#score");
 
   if (Raytracing) {
     ambientLight = document.createElement("a-light");
@@ -62,7 +66,8 @@ window.addEventListener("DOMContentLoaded",function() {
     }
     if(row[x] == "o") {
       totalBottles++;
-      new AlmondWater(x, y)
+      waterList.push(new AlmondWater(x, y, scale))
+      console.log("made almond water at ", x, y)
     }
    }
 
@@ -82,8 +87,7 @@ window.addEventListener("DOMContentLoaded",function() {
     clickDebounce = true;
    }) 
   
-  //setTimeout(10)
-  loop()
+  setTimeout(loop,100)
     /* Challenge 4
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
@@ -105,6 +109,8 @@ function distance(obj1,obj2){
 }
 
 function loop() {
+  score_text.setAttribute("value", `Almond Water: ${collectedBottles} / ${totalBottles}`)
+  
   for (let dart of dartList) {
     dart.fly();
     for (let light of lightList) {
@@ -116,7 +122,18 @@ function loop() {
       light.update();
      }
       
-     }
+  }
+
+  for (let water of waterList) {
+    water.update();
+    if (distance(water.obj, camera) < 1) {
+      if (!water.collected) {
+
+        collectedBottles++;
+        water.collected = true;
+      }
+    }
+  }
 
      window.requestAnimationFrame(loop)
   }
