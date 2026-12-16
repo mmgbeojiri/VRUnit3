@@ -1,16 +1,7 @@
-/* Note
-   Feel free to use classes from past classwork and practical activities.  You may also create new classes.  
-   If you wish to use objects from Unit 1, you can use cloneNode( ) to duplicate them.  As an added bonus you 
-   can also incorporate classes that have animations integrated into them. 
-*/
-
-/* Challenge 1
-   Add appropriate classes to use as objects in your maze.  Choose characters to represent these objects and 
-   position them in the maze.   In Challenge 3 and 4, you will generate the maze along with any other object 
-   you chose to put in the maze.  Get Creative!
-*/
-
-let Raytracing = false;
+const urlParams = new URLSearchParams(window.location.search);
+let Raytracing = urlParams.get('raytracing') === 'true';
+// This Code allows us to access the raytracing site without editing variables
+//let Raytracing = false;
 
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -27,9 +18,6 @@ let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
-/* Challenge 2
-   Add appropriate classes to use as objects in your map.  Choose characters to represent these objects and position them on the map.   In Challenge 5 and 6, you will generate the map using the character representation of the objects you chose to place in the world. Get Creative!
-*/
 
 let scene, camera;
 let dartList = [];
@@ -76,6 +64,8 @@ window.addEventListener("DOMContentLoaded",function() {
     if (clickDebounce) {
       clickDebounce = false;
       dartList.push(new Dart());
+  } else if (event.button === 2) {
+    camera.setAttribute("camera", "fov", 30)
   }
     }
    }) 
@@ -88,10 +78,7 @@ window.addEventListener("DOMContentLoaded",function() {
    }) 
   
   setTimeout(loop,100)
-    /* Challenge 4
-       Make an appropriate decision based on the characters you chose to enter 
-       in the maze.  Create an instance of the corresponding object.
-    */
+
   }
 
 })
