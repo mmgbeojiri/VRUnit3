@@ -33,6 +33,7 @@ let scene, camera;
 let dartList = [];
 let lightList = [];
 let scale = 2;
+let clickDebounce = false;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -53,12 +54,23 @@ window.addEventListener("DOMContentLoaded",function() {
 
    window.addEventListener("click", (event)=>{
     if (event.button === 0) { // Left Click Only
+    if (clickDebounce) {
+      clickDebounce = false;
     dartList.push(new Dart());
+    console.log(dartList)
+  }
     }
    }) 
+
+   window.addEventListener("mousedown", ()=>{
+    clickDebounce = false;
+   }) 
+   window.addEventListener("mouseup", ()=>{
+    clickDebounce = true;
+   }) 
   
-  //setTimeout(100)
-  setInterval(loop, 100)
+  //setTimeout(10)
+  loop()
     /* Challenge 4
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
@@ -80,27 +92,23 @@ function distance(obj1,obj2){
 }
 
 function loop() {
-  for (let dart of dartList) {
-    if (dart.delete == false) {
-    dart.fly();
-    for (let light of lightList) {
-      if(light.delete == false){
-      //console.log(distance(light.querySelector("a-box"), dart.obj))
-      if (distance(light.obj.querySelector("a-box"), dart.obj) < 10) {
-        light.turnOff()
-        console.log("ouch")
-
-        light.delete = true;
-        dart.delete = true;
+  for (let light of lightList) {
+      light.update();
+      for (let dart of dartList) {
+       dart.fly();
+       if (distance(dart.obj, light.obj) < 3) {
+        light.break = true;
         
-      }
-    }
-    }
-    }
+        }
+     }
+      
+     }
+
+     window.requestAnimationFrame(loop)
   }
 
   
-}
+
 
 function lightLoop() {
 

@@ -2,10 +2,11 @@
 class Ceiling {
   constructor(x,y,z, scale, id){
           this.scale = scale;
-          this.delete = false;
+          this.break = false;
     this.x = x * this.scale;
     this.y = y;
     this.z = z * this.scale;
+    this.id = id;
     
 
 
@@ -18,7 +19,7 @@ class Ceiling {
 
     this.smalltile = document.createElement("a-box")
     this.smalltile.setAttribute("color","#f3e8b4");
-    if (id % 9 == 0){
+    if (this.id % 9 == 0){
       this.smalltile.setAttribute("color","#f9f9f7");
       this.smalltile.setAttribute("emissive", "#f9f9f7")
       this.smalltile.setAttribute("emissiveIntensity", "1")
@@ -46,7 +47,12 @@ class Ceiling {
 
   }
 
-  turnOff() {
-      this.smalltile.setAttribute("emissiveIntensity", "0")
+  update() {
+    if (this.break) {
+      if (this.id % 9 == 0) {
+        this.smalltile.setAttribute("emissiveIntensity", "0")
+        this.smalltile.setAttribute("color", "#000000")
+      }
+    }
   }
 }

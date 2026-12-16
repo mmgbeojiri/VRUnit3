@@ -7,6 +7,7 @@ class Dart{
     let pos = camera.object3D.position;
     this.obj.setAttribute("position",{x:pos.x,y:pos.y,z:pos.z});
     scene.append(this.obj);
+    console.log("dart added at ", this.obj.getAttribute("position"))
     
     let theta = camera.object3D.rotation.y + Math.PI;
     let phi = camera.object3D.rotation.x;
