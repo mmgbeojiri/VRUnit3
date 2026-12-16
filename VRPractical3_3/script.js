@@ -66,7 +66,6 @@ window.addEventListener("DOMContentLoaded",function() {
     if (clickDebounce) {
       clickDebounce = false;
       dartList.push(new Dart());
-      console.log(dartList)
   }
     }
    }) 
