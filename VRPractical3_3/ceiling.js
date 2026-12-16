@@ -29,6 +29,7 @@ class Ceiling {
       
       this.light.setAttribute("type", "point")
       //this.obj.append(this.light)
+      lightList.push(this)
     } else {
       this.smalltile.setAttribute("src", "#tile")
 
@@ -43,16 +44,13 @@ class Ceiling {
     this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
     scene.append(this.obj);
 
-    lightList.push(this)
+    
 
   }
 
   update() {
     if (this.break) {
-      if (this.id % 9 == 0) {
         this.smalltile.setAttribute("emissiveIntensity", "0")
-        this.smalltile.setAttribute("color", "#000000")
-      }
     }
   }
 }

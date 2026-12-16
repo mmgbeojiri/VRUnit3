@@ -56,8 +56,8 @@ window.addEventListener("DOMContentLoaded",function() {
     if (event.button === 0) { // Left Click Only
     if (clickDebounce) {
       clickDebounce = false;
-    dartList.push(new Dart());
-    console.log(dartList)
+      dartList.push(new Dart());
+      console.log(dartList)
   }
     }
    }) 
@@ -92,14 +92,15 @@ function distance(obj1,obj2){
 }
 
 function loop() {
-  for (let light of lightList) {
-      light.update();
-      for (let dart of dartList) {
-       dart.fly();
-       if (distance(dart.obj, light.obj) < 3) {
+  for (let dart of dartList) {
+    dart.fly();
+    for (let light of lightList) {
+      if (distance(dart.obj, light.obj) < 1) {
         light.break = true;
+        console.log("light broken")
         
-        }
+      }
+      light.update();
      }
       
      }
