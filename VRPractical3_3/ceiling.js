@@ -20,9 +20,9 @@ class Ceiling {
     this.smalltile = document.createElement("a-box")
     this.smalltile.setAttribute("color","#f3e8b4");
     if (this.id % 9 == 0){
-      this.smalltile.setAttribute("color","#f9f9f7");
-      this.smalltile.setAttribute("emissive", "#f9f9f7")
-      this.smalltile.setAttribute("emissiveIntensity", "1")
+      this.smalltile.setAttribute("material", "color","#f9f9f7");
+      this.smalltile.setAttribute("material", "emissive", "#f9f9f7")
+      this.smalltile.setAttribute("material", "emissiveIntensity", "1")
       this.light = document.createElement("a-light");
       this.light.setAttribute("intensity", "1")
       this.light.setAttribute("position",{x:0, y:-0.2, z:0});
@@ -52,7 +52,9 @@ class Ceiling {
 
   update() {
     if (this.break) {
-        this.smalltile.setAttribute("emissiveIntensity", 0)
+        this.smalltile.setAttribute("material", "emissiveIntensity", 0)
+        this.smalltile.setAttribute("material", "color", "#000")
+
         if (Raytracing) {
           this.light.setAttribute("intensity", "0")
         }
