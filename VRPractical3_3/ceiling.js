@@ -28,7 +28,9 @@ class Ceiling {
       this.light.setAttribute("position",{x:0, y:-0.2, z:0});
       
       this.light.setAttribute("type", "point")
-      //this.obj.append(this.light)
+      if (Raytracing) {
+        this.obj.append(this.light)
+      }
       lightList.push(this)
     } else {
       this.smalltile.setAttribute("src", "#tile")
@@ -50,7 +52,10 @@ class Ceiling {
 
   update() {
     if (this.break) {
-        this.smalltile.setAttribute("emissiveIntensity", "0")
+        this.smalltile.setAttribute("emissiveIntensity", 0)
+        if (Raytracing) {
+          this.light.setAttribute("intensity", "0")
+        }
     }
   }
 }

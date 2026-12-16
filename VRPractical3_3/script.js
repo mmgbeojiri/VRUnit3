@@ -10,6 +10,8 @@
    you chose to put in the maze.  Get Creative!
 */
 
+let Raytracing = false;
+
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "---x------x---x------------------x",
@@ -38,6 +40,13 @@ let clickDebounce = false;
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
+
+  if (Raytracing) {
+    ambientLight = document.createElement("a-light");
+    ambientLight.setAttribute("type", "ambient");
+    ambientLight.setAttribute("color", "#222");
+    scene.append(ambientLight);
+  }
   for(let y = 0; y < maze.length; y++){
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
