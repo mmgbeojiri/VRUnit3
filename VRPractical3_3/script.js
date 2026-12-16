@@ -10,20 +10,20 @@
    you chose to put in the maze.  Get Creative!
 */
 
-let Raytracing = false;
+let Raytracing = true;
 
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "---x------x---x------------------x",
   "x--x---x----x---x--xxxxxx---xx---x",
-  "x--x---xxxxxxxxxx------x----x----x",
+  "x--x---xxxxxxxxxx------xo---x----x",
   "x--x---x---x--x-x---x-------x----x",
   "x------x---x----x------x----x----x",
   "xxxx---x---xxx---------xx-xxxx---x",
-  "x--xxxxxx-xx-xxx-----x--x----x-x-x",
-  "x--x------xx------x-----x----x-x-x",
+  "xo-xxxxxx-xx-xxx-----x--x----x-x-x",
+  "x--x-o----xx------x-----x--o-x-x-x",
   "x--xxxxxx-xx--xx--x--x--x----xxx-x",
-  "x--------------x--x-xxx-x--------x",
+  "x--------------xo-x-xxx-x--------x",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
@@ -36,6 +36,7 @@ let dartList = [];
 let lightList = [];
 let scale = 2;
 let clickDebounce = false;
+let totalBottles = 0;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -58,6 +59,10 @@ window.addEventListener("DOMContentLoaded",function() {
     new Ceiling(x, 3, y, scale, (y*row.length + x))
     if (row[x] == "x") {
       new Wall(x, 1.5, y, scale);
+    }
+    if(row[x] == "o") {
+      totalBottles++;
+      new AlmondWater(x, y)
     }
    }
 
