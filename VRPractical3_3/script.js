@@ -73,6 +73,9 @@ window.addEventListener("DOMContentLoaded", function() {
     if (clickDebounce) {
       clickDebounce = false;
       dartList.push(new Dart());
+      if (dartList.length > 5) {
+        dartList.shift().obj.remove()
+      }
   }
     }
    }) 
@@ -154,16 +157,15 @@ function loop() {
     bobInput -= 1/120;
   }
   if (keysPressed["a"]) {
-    bobInput += 1/120;
+    bobInput += 1/100;
   }
   if (keysPressed["d"]) {
-    bobInput -= 1/120;
+    bobInput -= 1/100;
   }
   camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
 
   cameraFOV += (targetCameraFOV - cameraFOV)/100
 
-  console.log(camera.object3D)
   camera.setAttribute("fov", cameraFOV)
 
 

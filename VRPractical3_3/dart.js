@@ -1,7 +1,6 @@
 class Dart{
   constructor(){
     this.obj = document.createElement("a-sphere");
-    this.delete = false;
     this.obj.setAttribute("radius",0.1)
     this.obj.setAttribute("color", "black")
     let pos = camera.object3D.position;
@@ -17,7 +16,6 @@ class Dart{
     this.dy = v * Math.sin(phi);
   }
   fly(){
-
     this.obj.object3D.position.x += this.dx;
     this.obj.object3D.position.y += this.dy;
     this.obj.object3D.position.z += this.dz; 

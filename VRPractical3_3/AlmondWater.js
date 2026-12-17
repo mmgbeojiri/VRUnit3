@@ -25,7 +25,7 @@ class AlmondWater {
     update() {
         if (this.collected) {
             this.obj.setAttribute("visible", "false")
-            console.log("invisible")
+            //console.log("invisible")
         }
     }
 }
