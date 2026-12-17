@@ -31,6 +31,12 @@ let score_text;
 let bobInput = 0;
 let keysPressed = [];
 
+let regularFOV = 85;
+let adsFOV = 50;
+
+let targetCameraFOV = 85;
+let cameraFOV = 85
+
 
 window.addEventListener("DOMContentLoaded", function() {
   scene = document.querySelector("a-scene");
@@ -67,11 +73,20 @@ window.addEventListener("DOMContentLoaded", function() {
     if (clickDebounce) {
       clickDebounce = false;
       dartList.push(new Dart());
-  } else if (event.button === 2) {
-    camera.setAttribute("camera", "fov", 30)
   }
     }
    }) 
+
+   window.addEventListener("mousedown", (event) => {
+    if (event.button === 2) {
+      targetCameraFOV = adsFOV;
+    }
+   })
+   window.addEventListener("mouseup", (event) => {
+    if (event.button === 2) {
+      targetCameraFOV = regularFOV;
+    }
+   })
 
    // trick i learned from game development
    window.addEventListener("keydown", (e) => {
@@ -144,7 +159,12 @@ function loop() {
   if (keysPressed["d"]) {
     bobInput -= 1/120;
   }
-  camera.object3D.position.y = 1.3 + 0.2*Math.abs(Math.sin(bobInput))
+  camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
+
+  cameraFOV += (targetCameraFOV - cameraFOV)/100
+
+  console.log(camera.object3D)
+  camera.setAttribute("fov", cameraFOV)
 
 
      window.requestAnimationFrame(loop)
