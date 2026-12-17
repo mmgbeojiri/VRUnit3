@@ -28,8 +28,11 @@ let clickDebounce = false;
 let totalBottles = 0;
 let collectedBottles = 0;
 let score_text;
+let bobInput = 0;
+let keysPressed = [];
 
-window.addEventListener("DOMContentLoaded",function() {
+
+window.addEventListener("DOMContentLoaded", function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
   score_text = document.querySelector("#score");
@@ -70,6 +73,14 @@ window.addEventListener("DOMContentLoaded",function() {
     }
    }) 
 
+   // trick i learned from game development
+   window.addEventListener("keydown", (e) => {
+    keysPressed[e.key] = true;
+   })
+   window.addEventListener("keyup", (e) => {
+    keysPressed[e.key] = false;
+   })
+
    window.addEventListener("mousedown", ()=>{
     clickDebounce = false;
    }) 
@@ -77,8 +88,7 @@ window.addEventListener("DOMContentLoaded",function() {
     clickDebounce = true;
    }) 
   
-  setTimeout(loop,100)
-
+  setTimeout(loop,500)
   }
 
 })
@@ -122,13 +132,24 @@ function loop() {
     }
   }
 
+  if (keysPressed["w"]) {
+    bobInput += 1/120;
+  }
+  if (keysPressed["s"]) {
+    bobInput -= 1/120;
+  }
+  if (keysPressed["a"]) {
+    bobInput += 1/120;
+  }
+  if (keysPressed["d"]) {
+    bobInput -= 1/120;
+  }
+  camera.object3D.position.y = 1.3 + 0.2*Math.abs(Math.sin(bobInput))
+
+
      window.requestAnimationFrame(loop)
   }
 
   
 
 
-function lightLoop() {
-
-
-}
