@@ -49,6 +49,7 @@ window.addEventListener("DOMContentLoaded", function() {
     ambientLight.setAttribute("color", "#222");
     scene.append(ambientLight);
   }
+  new Carpet(0, 0, 0, maze[0].length, maze.length, 2);
   for(let y = 0; y < maze.length; y++){
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
@@ -56,7 +57,6 @@ window.addEventListener("DOMContentLoaded", function() {
    let row = maze[y];
 
    for (let x = 0; x < row.length; x++) {
-    new Carpet(x, 0, y, scale);
     new Ceiling(x, 3, y, scale, (y*row.length + x))
     if (row[x] == "x") {
       new Wall(x, 1.5, y, scale);
