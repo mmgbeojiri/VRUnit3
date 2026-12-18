@@ -14,6 +14,7 @@ class Carpet {
     this.obj.setAttribute("src", "#carpet")
     this.obj.setAttribute("repeat", "1 1")
     this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
+    this.obj.setAttribute("material", "shader", "phong")
     scene.append(this.obj);
 
   }

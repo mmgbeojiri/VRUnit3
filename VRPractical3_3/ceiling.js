@@ -28,6 +28,7 @@ class Ceiling {
       this.light.setAttribute("position",{x:0, y:-0.2, z:0});
       
       this.light.setAttribute("type", "point")
+      this.light.setAttribute("distance", 9)
       if (Raytracing) {
         this.obj.append(this.light)
       }
@@ -40,6 +41,8 @@ class Ceiling {
     this.smalltile.setAttribute("width", this.scale*0.95);
     this.smalltile.setAttribute("depth", this.scale*0.95);
 
+    this.bigtile.setAttribute("material", "shader", "phong")
+    this.smalltile.setAttribute("material", "shader", "phong")
     this.obj.append(this.bigtile)
     this.obj.append(this.smalltile)
 
@@ -57,6 +60,7 @@ class Ceiling {
 
         if (Raytracing) {
           this.light.setAttribute("intensity", "0")
+          this.light.object3D.y = -50
         }
     }
   }
