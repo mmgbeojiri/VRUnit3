@@ -34,7 +34,9 @@ class Door {
     scene.append(this.obj);
 
     this.wall.addEventListener("click", ()=>{
-        this.clicked = true;
+        if (collectedBottles >= totalBottles) {
+            this.clicked = true;
+        }
     })
   }
 
