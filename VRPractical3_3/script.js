@@ -24,6 +24,10 @@ let dartList = [];
 let lightList = [];
 let waterList = [];
 let scale = 2;
+let aiming = false;
+let gun;
+
+
 let clickDebounce = false;
 let totalBottles = 0;
 let collectedBottles = 0;
@@ -42,6 +46,7 @@ window.addEventListener("DOMContentLoaded", function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
   score_text = document.querySelector("#score");
+  gun = document.querySelector("#gun");
 
   if (Raytracing) {
     ambientLight = document.createElement("a-light");
@@ -83,11 +88,21 @@ window.addEventListener("DOMContentLoaded", function() {
 
    window.addEventListener("mousedown", (event) => {
     if (event.button === 2) {
+      aiming = true;
+      gun.setAttribute("src", "gun_aiming.png")
+      gun.style.right = "50%"
+      gun.style.transform = "translateX(55.5%)"
+      gun.style.height = "55%"
       targetCameraFOV = adsFOV;
     }
    })
    window.addEventListener("mouseup", (event) => {
     if (event.button === 2) {
+      aiming = false;
+      gun.setAttribute("src", "gun.png")
+      gun.style.right = "1rem"
+      gun.style.transform = "translateX(0%)"
+      gun.style.height = "50%"
       targetCameraFOV = regularFOV;
     }
    })
