@@ -1,67 +1,24 @@
 
 class Ceiling {
-  constructor(x,y,z, scale, id){
+      constructor(x, y, z, width, depth, scale){
           this.scale = scale;
-          this.break = false;
     this.x = x * this.scale;
     this.y = y;
     this.z = z * this.scale;
-    this.id = id;
-    
+    this.width = width * scale;
+    this.depth = depth * scale;
 
-
-    this.obj = document.createElement("a-entity");
-    this.bigtile = document.createElement("a-box")
-    this.bigtile.setAttribute("color","#7c7742");
-    this.bigtile.setAttribute("height", 0.05)
-    this.bigtile.setAttribute("width", this.scale);
-    this.bigtile.setAttribute("depth", this.scale);
-
-    this.smalltile = document.createElement("a-box")
-    this.smalltile.setAttribute("color","#f3e8b4");
-    if (this.id % 9 == 0){
-      this.smalltile.setAttribute("material", "color","#f9f9f7");
-      this.smalltile.setAttribute("material", "emissive", "#f9f9f7")
-      this.smalltile.setAttribute("material", "emissiveIntensity", "1")
-      this.light = document.createElement("a-light");
-      this.light.setAttribute("intensity", "1")
-      this.light.setAttribute("position",{x:0, y:-0.2, z:0});
-      
-      this.light.setAttribute("type", "point")
-      this.light.setAttribute("distance", 9)
-      if (Raytracing) {
-        this.obj.append(this.light)
-      }
-      lightList.push(this)
-    } else {
-      this.smalltile.setAttribute("src", "#tile")
-
-    }
-    this.smalltile.setAttribute("height", 0.1)
-    this.smalltile.setAttribute("width", this.scale*0.95);
-    this.smalltile.setAttribute("depth", this.scale*0.95);
-
-    this.bigtile.setAttribute("material", "shader", "phong")
-    this.smalltile.setAttribute("material", "shader", "phong")
-    this.obj.append(this.bigtile)
-    this.obj.append(this.smalltile)
-
-    this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
+    this.obj = document.createElement("a-box");
+    this.obj.setAttribute("color","#7c7742");
+    this.obj.setAttribute("height", 0.05)
+        this.obj.setAttribute("width", this.width);
+    this.obj.setAttribute("depth", this.depth)
+    this.obj.setAttribute("repeat", `${this.width} ${this.depth}`)
+    this.obj.setAttribute("position",{x:this.x + Math.ceil(this.width/2) - (this.scale/2),
+      y:this.y,
+      z:this.z + Math.floor(this.depth/2) - (this.scale/2)});
+    this.obj.setAttribute("material", "shader", "phong")
     scene.append(this.obj);
 
-    
-
-  }
-
-  update() {
-    if (this.break) {
-        this.smalltile.setAttribute("material", "emissiveIntensity", 0)
-        this.smalltile.setAttribute("material", "color", "#000")
-
-        if (Raytracing) {
-          this.light.setAttribute("intensity", "0")
-          this.light.object3D.y = -50
-        }
-    }
   }
 }
