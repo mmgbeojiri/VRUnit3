@@ -5,7 +5,7 @@ let Raytracing = urlParams.get('raytracing') === 'true';
 
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "---x------x---x------------------x",
+  "d-sx------x---x------------------x",
   "x--x---x----x---x--xxxxxx---xx---x",
   "x--x---xxxxxxxxxx------xo---x----x",
   "x--x---x---x--x-x---x-------x----x",
@@ -23,6 +23,7 @@ let scene, camera;
 let dartList = [];
 let lightList = [];
 let waterList = [];
+let doorlist = [];
 let scale = 2;
 let aiming = false;
 let gun;
@@ -71,6 +72,12 @@ window.addEventListener("DOMContentLoaded", function() {
       totalBottles++;
       waterList.push(new AlmondWater(x, y, scale))
       console.log("made almond water at ", x, y)
+    }
+    if (row[x] == "d") { // the DORE.
+      doorlist.push(new Door(x, 1.5, y, scale)); //should only really be one door but this is a good way to do it if you want multiple doors
+    }
+    if (row[x] == "s") { // starting position
+      camera.setAttribute("position", {x:x*scale, y:1.3, z:y*scale})
     }
    }
 
@@ -164,6 +171,9 @@ function loop() {
         water.collected = true;
       }
     }
+  }
+  for (let door of doorlist) {
+    door.update();
   }
 
   if (keysPressed["w"]) {
