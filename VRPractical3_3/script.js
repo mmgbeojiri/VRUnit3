@@ -5,16 +5,19 @@ let Raytracing = urlParams.get('raytracing') === 'true';
 
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "d-sx------x---x------------------x",
+  "d--x------x---x------------------x",
   "x--x---x----x---x--xxxxxx---xx---x",
   "x--x---xxxxxxxxxx------xo---x----x",
   "x--x---x---x--x-x---x-------x----x",
-  "x------x---x----x------x----x----x",
+  "x------x-s-x----x------x----x----x",
   "xxxx---x---xxx---------xx-xxxx---x",
   "xo-xxxxxx-xx-xxx-----x--x----x-x-x",
   "x--x-o----xx------x-----x--o-x-x-x",
   "x--xxxxxx-xx--xx--x--x--x----xxx-x",
   "x--------------xo-x-xxx-x--------x",
+  "xxxxxxxxxxx----x--------xxxxxx-xxx",
+  "x------x-------x--xxx---x----x-x-x",
+  "x--------------x-----------------x",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
@@ -57,8 +60,8 @@ window.addEventListener("DOMContentLoaded", function() {
     ambientLight.setAttribute("color", "#222");
     scene.append(ambientLight);
   }
-  new Carpet(0, 0, 0, maze[0].length, maze.length, 2);
-  new Ceiling(0, 3, 0, maze[0].length, maze.length, 2);
+  new Carpet(0, 0, 0, maze[0].length, maze.length, scale);
+  new Ceiling(0, 3, 0, maze[0].length, maze.length, scale);
   for(let y = 0; y < maze.length; y++){
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
