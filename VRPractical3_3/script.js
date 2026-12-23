@@ -43,11 +43,13 @@ let targetCameraFOV = 85;
 let cameraFOV = 85
 
 
+
 window.addEventListener("DOMContentLoaded", function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
   score_text = document.querySelector("#score");
   gun = document.querySelector("#gun");
+  cube = document.querySelector("#rotation");
 
   if (Raytracing) {
     ambientLight = document.createElement("a-light");
@@ -129,9 +131,10 @@ window.addEventListener("DOMContentLoaded", function() {
     clickDebounce = true;
    }) 
   
-  setTimeout(loop,500)
-  }
+    setTimeout(loop,500)
+  
 
+}
 })
 
 function distance(obj1,obj2){
@@ -148,6 +151,7 @@ function distance(obj1,obj2){
 
 function loop() {
   score_text.setAttribute("value", `Almond Water: ${collectedBottles} / ${totalBottles}`)
+
   
   for (let dart of dartList) {
     dart.fly();
@@ -179,16 +183,17 @@ function loop() {
   if (keysPressed["w"]) {
     bobInput += 1/120;
   }
-  if (keysPressed["s"]) {
+  else if (keysPressed["s"]) {
     bobInput -= 1/120;
   }
-  if (keysPressed["a"]) {
+  else if (keysPressed["a"]) {
     bobInput += 1/100;
   }
-  if (keysPressed["d"]) {
+  else if (keysPressed["d"]) {
     bobInput -= 1/100;
   }
   camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
+  
 
   cameraFOV += (targetCameraFOV - cameraFOV)/100
 
