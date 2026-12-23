@@ -30,7 +30,7 @@ let doorlist = [];
 let scale = 2;
 let aiming = false;
 let gun;
-
+let reloadSequence=0;
 
 let clickDebounce = false;
 let totalBottles = 0;
@@ -195,6 +195,17 @@ function loop() {
   else if (keysPressed["d"]) {
     bobInput -= 1/100;
   }
+
+  if (keysPressed["r"]) {
+    reloadSequence = 60;
+  }
+  if (reloadSequence > 0) {
+    reloadSequence -= 0.1;
+  };
+  console.log(reloadSequence)
+
+  gun.style.rotate = `${10*(Math.abs(reloadSequence-30)-30)}deg`
+  gun.style.bottom = 180*(Math.abs(reloadSequence-30)-30)
   camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
   
 
