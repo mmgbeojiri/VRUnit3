@@ -56,6 +56,8 @@ let adsFOV = 50;
 let targetCameraFOV = 85;
 let cameraFOV = 85
 
+let sprinting = false;
+
 
 
 window.addEventListener("DOMContentLoaded", function() {
@@ -210,18 +212,33 @@ function loop(timestamp) {
   }
 
   if (!jumping) {
+    append = 0;
   if (keysPressed["w"]) {
-    bobInput += deltaTime * 1/2400;
+    append =  deltaTime * 1/2400;
   }
   else if (keysPressed["s"]) {
-    bobInput -= deltaTime * 1/2400;
+    append = -deltaTime * 1/2400;
   }
   else if (keysPressed["a"]) {
-    bobInput += deltaTime * 1/2000;
+    append = deltaTime * 1/2000;
   }
   else if (keysPressed["d"]) {
-    bobInput -= deltaTime * 1/2000;
+    append -= deltaTime * 1/2000;
   }
+
+  bobInput += append;
+  if(sprinting) {
+    bobInput += append;
+  }
+  }
+
+  if (keysPressed["Shift"]) {
+    camera.setAttribute('wasd-controls', 'acceleration', 100);
+    sprinting = true;
+  } else{
+    camera.setAttribute('wasd-controls', 'acceleration', 50);
+    sprinting = false;
+
   }
 
   if (keysPressed[" "]) {
@@ -232,7 +249,7 @@ function loop(timestamp) {
   }
   }
 
-  if (keysPressed["r"]) {
+  if (keysPressed["r"] || keysPressed["R"]) {
     reloadSequence = 60; 
     reloading = true;
   }
