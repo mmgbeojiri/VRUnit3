@@ -209,6 +209,7 @@ function loop(timestamp) {
     door.update();
   }
 
+  if (!jumping) {
   if (keysPressed["w"]) {
     bobInput += deltaTime * 1/2400;
   }
@@ -220,6 +221,7 @@ function loop(timestamp) {
   }
   else if (keysPressed["d"]) {
     bobInput -= deltaTime * 1/2000;
+  }
   }
 
   if (keysPressed[" "]) {
@@ -249,8 +251,10 @@ function loop(timestamp) {
 
   gun.style.rotate = `${10*(Math.abs(reloadSequence-30)-30)}deg`
   gun.style.bottom = 180*(Math.abs(reloadSequence-30)-30)
-  camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
   
+
+  camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
+
   jump_y += jump_yvel * deltaTime/2400;
   jump_yvel += jump_yaccel * deltaTime/2400;
 
@@ -259,6 +263,7 @@ function loop(timestamp) {
     jump_y = 0
     jump_yvel = 0;
     jumping = false;
+    
   }
   camera.object3D.position.y += jump_y
  
