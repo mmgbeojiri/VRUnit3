@@ -228,7 +228,7 @@ function loop(timestamp) {
     if (!jumping) {
       jumping = true;
     jump_yvel = 1.5;
-    console.log("trying to jump")
+    //console.log("trying to jump")
   }
   }
 
@@ -258,7 +258,7 @@ function loop(timestamp) {
   jump_y += jump_yvel * deltaTime/2400;
   jump_yvel += jump_yaccel * deltaTime/2400;
 
-  console.log(jump_y)
+  //console.log(jump_y)
   if (jump_y < 0) {
     jump_y = 0
     jump_yvel = 0;
