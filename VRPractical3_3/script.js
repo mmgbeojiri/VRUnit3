@@ -138,10 +138,10 @@ window.addEventListener("DOMContentLoaded", function() {
 
    // trick i learned from game development
    window.addEventListener("keydown", (e) => {
-    keysPressed[e.key] = true;
+    keysPressed[e.key.toLowerCase()] = true;
    })
    window.addEventListener("keyup", (e) => {
-    keysPressed[e.key] = false;
+    keysPressed[e.key.toLowerCase()] = false;
    })
 
    window.addEventListener("mousedown", ()=>{
@@ -212,30 +212,34 @@ function loop(timestamp) {
   }
 
   if (!jumping) {
-    append = 0;
-  if (keysPressed["w"]) {
-    append =  deltaTime * 1/2400;
-  }
-  else if (keysPressed["s"]) {
-    append = -deltaTime * 1/2400;
-  }
-  else if (keysPressed["a"]) {
-    append = deltaTime * 1/2000;
-  }
-  else if (keysPressed["d"]) {
-    append -= deltaTime * 1/2000;
+    let append = 0; // local variable
+    if (keysPressed["w"]) {
+      append =  deltaTime * 1/2400;
+    }
+    else if (keysPressed["s"]) {
+      append = -deltaTime * 1/2400;
+    }
+    else if (keysPressed["a"]) {
+      append = deltaTime * 1/2000;
+    }
+    else if (keysPressed["d"]) {
+      append -= deltaTime * 1/2000;
+    }
+
+  
+
+    if (sprinting) {
+      bobInput += append*2; 
+    } else {
+      bobInput += append;
+    }
+
   }
 
-  bobInput += append;
-  if(sprinting) {
-    bobInput += append;
-  }
-  }
-
-  if (keysPressed["Shift"]) {
+  if (keysPressed["shift"] == true) {
     camera.setAttribute('wasd-controls', 'acceleration', 100);
     sprinting = true;
-  } else{
+  } else {
     camera.setAttribute('wasd-controls', 'acceleration', 50);
     sprinting = false;
 
@@ -249,7 +253,7 @@ function loop(timestamp) {
   }
   }
 
-  if (keysPressed["r"] || keysPressed["R"]) {
+  if (keysPressed["r"]) {
     reloadSequence = 60; 
     reloading = true;
   }
