@@ -31,6 +31,8 @@ let scale = 2;
 let aiming = false;
 let gun;
 let reloadSequence=0;
+let lastTime = null;
+let deltaTime = 0;
 
 let clickDebounce = false;
 let totalBottles = 0;
@@ -152,10 +154,18 @@ function distance(obj1,obj2){
   return d;
 }
 
-function loop() {
+function loop(timestamp) {
   score_text.setAttribute("value", `Almond Water: ${collectedBottles} / ${totalBottles}`)
+  if (lastTime == null) {
+    lastTime = timestamp;
+  }
 
-  
+  if (timestamp - lastTime > 0) {
+   deltaTime = timestamp - lastTime;
+   //deltaTime /= 1000 // milisceonds
+  }
+  lastTime = timestamp;
+  console.log(deltaTime)
   for (let dart of dartList) {
     dart.fly();
     for (let light of lightList) {
@@ -184,16 +194,16 @@ function loop() {
   }
 
   if (keysPressed["w"]) {
-    bobInput += 1/120;
+    bobInput += deltaTime * 1/2400;
   }
   else if (keysPressed["s"]) {
-    bobInput -= 1/120;
+    bobInput -= deltaTime * 1/2400;
   }
   else if (keysPressed["a"]) {
-    bobInput += 1/100;
+    bobInput += deltaTime * 1/2000;
   }
   else if (keysPressed["d"]) {
-    bobInput -= 1/100;
+    bobInput -= deltaTime * 1/2000;
   }
 
   if (keysPressed["r"]) {
@@ -202,7 +212,7 @@ function loop() {
   if (reloadSequence > 0) {
     reloadSequence -= 0.1;
   };
-  console.log(reloadSequence)
+  //console.log(reloadSequence)
 
   gun.style.rotate = `${10*(Math.abs(reloadSequence-30)-30)}deg`
   gun.style.bottom = 180*(Math.abs(reloadSequence-30)-30)
