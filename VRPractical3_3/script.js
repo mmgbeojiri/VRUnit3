@@ -220,10 +220,10 @@ function loop(timestamp) {
       append = -deltaTime * 1/2400;
     }
     else if (keysPressed["a"]) {
-      append = deltaTime * 1/2000;
+      append = deltaTime * 1/1800;
     }
     else if (keysPressed["d"]) {
-      append -= deltaTime * 1/2000;
+      append -= deltaTime * 1/1800;
     }
 
   
