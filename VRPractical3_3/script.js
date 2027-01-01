@@ -29,6 +29,10 @@ let waterList = [];
 let doorlist = [];
 let scale = 2;
 let aiming = false;
+let jumping = false;
+let jump_y = 0;
+let jump_yvel = 0;
+let jump_yaccel = -1
 let gun;
 let reloading = false;
 let reloadSequence=0;
@@ -218,6 +222,14 @@ function loop(timestamp) {
     bobInput -= deltaTime * 1/2000;
   }
 
+  if (keysPressed[" "]) {
+    if (!jumping) {
+      jumping = true;
+    jump_yvel = 1.5;
+    console.log("trying to jump")
+  }
+  }
+
   if (keysPressed["r"]) {
     reloadSequence = 60; 
     reloading = true;
@@ -239,6 +251,17 @@ function loop(timestamp) {
   gun.style.bottom = 180*(Math.abs(reloadSequence-30)-30)
   camera.object3D.position.y = 1.3 + 0.3*Math.abs(Math.sin(bobInput))
   
+  jump_y += jump_yvel * deltaTime/2400;
+  jump_yvel += jump_yaccel * deltaTime/2400;
+
+  console.log(jump_y)
+  if (jump_y < 0) {
+    jump_y = 0
+    jump_yvel = 0;
+    jumping = false;
+  }
+  camera.object3D.position.y += jump_y
+ 
 
   cameraFOV += (targetCameraFOV - cameraFOV)/100
 
