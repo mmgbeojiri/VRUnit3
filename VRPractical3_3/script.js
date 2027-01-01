@@ -98,7 +98,7 @@ window.addEventListener("DOMContentLoaded", function() {
     if (event.button === 0) { // Left Click Only
     if (clickDebounce) {
       clickDebounce = false;
-      if (bulletsLeftInMag > 0) {
+      if (bulletsLeftInMag > 0 && !reloading) {
         bulletsLeftInMag--;
       dartList.push(new Dart());
       if (dartList.length > 5) {
