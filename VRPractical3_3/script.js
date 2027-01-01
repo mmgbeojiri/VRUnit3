@@ -30,7 +30,11 @@ let doorlist = [];
 let scale = 2;
 let aiming = false;
 let gun;
+let reloading = false;
 let reloadSequence=0;
+let magSize = 10;
+let bulletsLeftInMag = magSize;
+
 let lastTime = null;
 let deltaTime = 0;
 
@@ -38,6 +42,7 @@ let clickDebounce = false;
 let totalBottles = 0;
 let collectedBottles = 0;
 let score_text;
+let ammo_text;
 let bobInput = 0;
 let keysPressed = [];
 
@@ -53,6 +58,7 @@ window.addEventListener("DOMContentLoaded", function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
   score_text = document.querySelector("#score");
+  ammo_text = document.querySelector("#ammo")
   gun = document.querySelector("#gun");
   cube = document.querySelector("#rotation");
 
@@ -92,10 +98,13 @@ window.addEventListener("DOMContentLoaded", function() {
     if (event.button === 0) { // Left Click Only
     if (clickDebounce) {
       clickDebounce = false;
+      if (bulletsLeftInMag > 0) {
+        bulletsLeftInMag--;
       dartList.push(new Dart());
       if (dartList.length > 5) {
         dartList.shift().obj.remove()
       }
+    }
   }
     }
    }) 
@@ -156,6 +165,8 @@ function distance(obj1,obj2){
 
 function loop(timestamp) {
   score_text.setAttribute("value", `Almond Water: ${collectedBottles} / ${totalBottles}`)
+  ammo_text.setAttribute("value", `Ammo: ${bulletsLeftInMag} / inf`)
+
   if (lastTime == null) {
     lastTime = timestamp;
   }
@@ -165,7 +176,8 @@ function loop(timestamp) {
    //deltaTime /= 1000 // milisceonds
   }
   lastTime = timestamp;
-  console.log(deltaTime)
+
+  //console.log(deltaTime)
   for (let dart of dartList) {
     dart.fly();
     for (let light of lightList) {
@@ -207,11 +219,20 @@ function loop(timestamp) {
   }
 
   if (keysPressed["r"]) {
-    reloadSequence = 60;
+    reloadSequence = 60; 
+    reloading = true;
   }
   if (reloadSequence > 0) {
-    reloadSequence -= 0.1;
+    reloadSequence -= 0.1 * deltaTime/10;
+  } else {
+    if (reloading) {
+      reloading = false;
+      console.log("finisheds reloading")
+      bulletsLeftInMag = magSize // refill
+    }
+    reloadSequence = 0;
   };
+
   //console.log(reloadSequence)
 
   gun.style.rotate = `${10*(Math.abs(reloadSequence-30)-30)}deg`
